@@ -86,4 +86,16 @@ Your game script is executed each game tick in a loop. The game tick duration de
 
 Please remember that the exact duration of the execution of your script is limited by the CPU time available in your account. In case of exceeding the limit, the script execution will be stopped. The exception is the Simulation Room where the script execution time is unlimited.
 
+To send a creep to harvest energy, you need to use the methods described in the documentation section below. Commands will be passed each game tick. The harvest method requires that the energy source is adjacent to the creep.
 
+You give orders to a creep by its name this way: `Game.creeps.Harvester1.` Use the FIND_SOURCES constant as an argument to the Room.find method.
+
+Send your creep to harvest energy by typing code in the "Script" tab.
+  var sources = creep.room.find(FIND_SOURCES);
+        if(creep.harvest(sources[0]) == ERR_NOT_IN_RANGE) {
+            creep.moveTo(sources[0]);
+        }
+     }
+     module.exports.loop = function () {
+        var creep = Game.creeps.Harvester1;
+      

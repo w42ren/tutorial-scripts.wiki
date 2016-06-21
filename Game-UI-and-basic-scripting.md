@@ -35,7 +35,7 @@ For example this command :- `"\n\n\n\n\n\n\n\n\n\n\n"` sends 11 line feeds to co
 
 All output is duplicated into your browser console (Ctrl+Shift+J) where you can expand objects for debugging purposes. You can open and close the bottom panel by pressing Alt+Enter.
 
-console UI image
+![Console image](tutorial-scripts/section1/images/console.PNG)
 
 ### The spawn: your colony center
 

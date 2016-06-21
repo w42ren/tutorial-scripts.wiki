@@ -25,4 +25,83 @@ The object in the center of the screen is your first spawn, your colony center.
 
 You play by writing code in the panel in the bottom of the screen.
 
+Click the "Console" tab.
+
+You can enter your code in this field. It will run once.
+
+Type anything in this field and press Enter.
+
+Your command returns a response (or execution error) in the console below.
+
+For example this command :- `"\n\n\n\n\n\n\n\n\n\n\n"` sends 11 line feeds to console 
+
+All output is duplicated into your browser console (Ctrl+Shift+J) where you can expand objects for debugging purposes. You can open and close the bottom panel by pressing Alt+Enter.
+
+console UI image
+
+### The spawn: your colony center
+
+![Colony Centre](https://raw.githubusercontent.com/w42ren/tutorial-scripts/525b68458b137b5815a109d6c859f4cda0d9543d/section1/images/colony-center.png)
+
+Energy sources are the main game resource. They can be harvested by worker creeps. The amount of energy in a source is limited, but resumes once in 5 minutes.
+
+Spawns are your colony centers. They can accumulate mined energy and use it to create your units. There may be no more than 3 spawns in a room. Hence, by bulding 3 spawns in a room you actually conquer it. You can have multiple spawns totally in all your rooms though.
+
+A spawn itself can build only basic units. In order to build more complex ones, you have to construct one or more spawn extensions.
+
+You build (spawn) units called creeps the same way as in other strategy games, but with one exception: you construct the "body" of a new creep out of 7 available body part types, the resulting body being a sequence up to 50 parts. It allows thousands of creep types and their roles: ordinary workers, huge construction machines able to build or repair a structure within a few cycles, weaselly couriers, heavy capacious trucks, fast and cheap scouts, well-equipped fighters with regeneration ability, etc. It may even be creeps resembling towers or fortresses for mining, defending, or seizing, with very little speed (couple of tiles per minute), but monstrous characteristics. Everything is up to you, your tactics and imagination.
+
+However, remember that any creep has a life cycle of 1500 game ticks (approx. 30-60 minutes depending on the tick duration). Then it "ages" and dies. So you need not just to control existing creeps but set up manufacturing and automatic control of superseding generations of your creeps.
+
+A standard spawn can spawn only regular creeps with the total cost of up to 300 energy units. Spawning more expensive creeps requires a spawn extension in the room. Each extension can contain up to 50 extra energy units that may be spent on creation of a creep.
+
+Your spawn creates new units called "creeps" by its method `createCreep.` Usage of this method is described in the documentation. Each creep has a name and certain body parts that give it various skills.
+
+You can address your spawn by its name the following way: `Game.spawns.Spawn1.`
+
+Create a worker creep with the body array [WORK,CARRY,MOVE] and name Harvester1 (the name is important for the tutorial!). You can type the code in the console yourself or copy & paste the hint below.
+
+`Game.spawns.Spawn1.createCreep( [WORK, CARRY, MOVE], 'Harvester1' );`
+
+### Creeps Skills
+
+Possible part types of a creep body:
+* WORK – ability to harvest energy, construct and repair structures, upgrade controllers.
+* MOVE – ability to move.
+* CARRY – ability to transfer energy.
+* ATTACK – ability of short-range attack.
+* RANGED_ATTACK – ability of ranged attack.
+* HEAL – ability to heal others.
+* CLAIM - ability to claim territory control.
+* TOUGH – "empty" part with the sole purpose of defense.
+
+The effectiveness of an ability depends on the amount of parts of a corresponding type. For example, a worker creep with 3 parts of the WORK type will work 3 times as effectively as a creep with only 1 WORK part. The same applies to all the other types and actions.
+
+### Movement
+
+Each body part has its own physical weight: the more parts a creep bears, the more difficult it is for it to move. Each body part (except MOVE) generates fatigue points when the creep moves: 1 point per body part on roads, 2 on plain land, 5 on swamp. Each MOVE body part decreases fatigue points by 2 per tick. The creep cannot move when its fatigue is greater than zero.
+
+Thus, to maintain the maximum movement speed of 1 square per tick, a creep needs to have as many MOVE parts as all the other parts of its body combined. In other words, one MOVE part can move one other part one square per tick. If a creep has less MOVE parts, its movement will be proportionally slowed which is seen by the increasing fatigue.
+
+It's worth noting that the CARRY part generates fatigue only when it is filled with resources.
+
+* Creep [CARRY, WORK, MOVE] will move 1 square per tick if it does not bear energy, and 1 square per 2 ticks if loaded.
+* Creep [TOUGH, ATTACK, ATTACK, MOVE, MOVE, MOVE] will move at maximum speed of 1 square per tick.
+* Creep [TOUGH, ATTACK, ATTACK, MOVE, MOVE] will move 1 square per 2 ticks because of rounding up.
+
+### Damage
+
+The total amount of hits a creep has depends of the amount of its body parts – 100 hits per each part. The order in which the parts were specified during the spawning of a creep also has a bearing. Under attack, the first parts to take hits are those specified first. Full damage to a part leads to complete disabling of it – the creep can no longer perform this function.
+
+### Game object
+
+You operate the game through the global Game object which is described in detail in the API Reference section. This object lets you access the complete list of your creeps, "review" rooms, pass commands, etc.
+
+`var target = Game.spawns.Spawn1;`
+
+`for(var i in Game.creeps) {`
+
+    `Game.creeps[i].moveTo(target);`
+
+`}`
 

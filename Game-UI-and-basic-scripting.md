@@ -58,7 +58,7 @@ Here you can see the characteristics of the object you are now looking at.
 You operate the game through the global Game object which is described in detail in the API Reference section. This object lets you access the complete list of your creeps, "review" rooms, pass commands, etc.
 
     var target = Game.spawns.Spawn1;
-    for(var i in Game.creeps) {
+        for(var i in Game.creeps) {
         Game.creeps[i].moveTo(target);
     }
 

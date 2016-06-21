@@ -113,4 +113,7 @@ No changes in the Game object are passed from tick to tick. Even if you manually
 
 The Game object is created from scratch and filled with data at each tick. In order to memorize information between game ticks, you can use the Memory object. See the next article for more about it.
 
+![Energy Source](https://github.com/w42ren/tutorial-scripts/blob/bdc5075c6039271b499eb611f8bae0dcc8d7d8ec/section1/images/Energy%20source.PNG)
+
+This yellow square is an energy source — a valuable game resource. It can be harvested by creeps with one or more WORK body parts and transported to the spawn by creeps with CARRY parts.
 

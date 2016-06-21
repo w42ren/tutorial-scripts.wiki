@@ -92,11 +92,28 @@ You give orders to a creep by its name this way: `Game.creeps.Harvester1.` Use t
 
 Send your creep to harvest energy by typing code in the "Script" tab.
    
-    var sources = creep.room.find(FIND_SOURCES);
-        if(creep.harvest(sources[0]) == ERR_NOT_IN_RANGE) {
-            creep.moveTo(sources[0]);
-        }
-    }
+
+A bubbling yellow spot inside the creep means that it has started collecting energy from the source.
+      
+
+To make the creep transfer energy back to the spawn, you need to use the method Creep.transfer. However, remember that it should be done when the creep is next to the spawn, so the creep needs to walk back.
+
+If you modify the code by adding the check .carry.energy < .carryCapacity to the creep, it will be able to go back and forth on its own, giving energy to the spawn and returning to the source.
+
+Extend the creep program so that it can transfer harvested energy to the spawn and return back to work.
+
     module.exports.loop = function () {
         var creep = Game.creeps.Harvester1;
-      
+
+        if(creep.carry.energy < creep.carryCapacity) {
+            var sources = creep.room.find(FIND_SOURCES);
+            if(creep.harvest(sources[0]) == ERR_NOT_IN_RANGE) {
+                creep.moveTo(sources[0]);
+            }
+        }
+        else {
+            if( creep.transfer(Game.spawns.Spawn1, RESOURCE_ENERGY) == ERR_NOT_IN_RANGE ) {
+                creep.moveTo(Game.spawns.Spawn1);
+            }
+        }
+    }

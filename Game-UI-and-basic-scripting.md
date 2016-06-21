@@ -98,10 +98,7 @@ The total amount of hits a creep has depends of the amount of its body parts –
 You operate the game through the global Game object which is described in detail in the API Reference section. This object lets you access the complete list of your creeps, "review" rooms, pass commands, etc.
 
 `var target = Game.spawns.Spawn1;`
-
 `for(var i in Game.creeps) {`
-
     `Game.creeps[i].moveTo(target);`
-
 `}`
 

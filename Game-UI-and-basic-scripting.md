@@ -91,11 +91,11 @@ To send a creep to harvest energy, you need to use the methods described in the 
 You give orders to a creep by its name this way: `Game.creeps.Harvester1.` Use the FIND_SOURCES constant as an argument to the Room.find method.
 
 Send your creep to harvest energy by typing code in the "Script" tab.
-`  var sources = creep.room.find(FIND_SOURCES);`
-        `if(creep.harvest(sources[0]) == ERR_NOT_IN_RANGE) {`
-            `creep.moveTo(sources[0]);`
-        `}`
-     `}`
-     `module.exports.loop = function () {`
-        `var creep = Game.creeps.Harvester1;`
+`  var sources = creep.room.find(FIND_SOURCES);
+        if(creep.harvest(sources[0]) == ERR_NOT_IN_RANGE) {
+            creep.moveTo(sources[0]);
+        }
+     }
+     module.exports.loop = function () {
+        var creep = Game.creeps.Harvester1;'
       

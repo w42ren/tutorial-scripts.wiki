@@ -62,6 +62,14 @@ Create a worker creep with the body array [WORK,CARRY,MOVE] and name Harvester1 
 
 `Game.spawns.Spawn1.createCreep( [WORK, CARRY, MOVE], 'Harvester1' );`
 
+You now have a creep with the name "Harvester1" that you can control.
+
+You can see all the characteristics of your creep (or other objects) by utilizing the "View" action.
+
+Hide the editor panel with Alt+Enter and select your creep with the help of the "View" action.
+
+Here you can see the characteristics of the object you are now looking at.
+
 ### Creeps Skills
 ![Bodyparts](https://github.com/w42ren/tutorial-scripts/blob/2b4145755ddf96e3a18f3e31cdbdca9f4b8a13f3/section1/images/bodyparts.png)
 Possible part types of a creep body:

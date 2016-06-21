@@ -1,5 +1,6 @@
 ### Creeps Skills
 ![Bodyparts](https://github.com/w42ren/tutorial-scripts/blob/2b4145755ddf96e3a18f3e31cdbdca9f4b8a13f3/section1/images/bodyparts.png)
+
 Possible part types of a creep body:
 * WORK – ability to harvest energy, construct and repair structures, upgrade controllers.
 * MOVE – ability to move.

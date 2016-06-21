@@ -102,3 +102,8 @@ You operate the game through the global Game object which is described in detail
         Game.creeps[i].moveTo(target);
     }
 
+No changes in the Game object are passed from tick to tick. Even if you manually change any properties of the object, it will not affect the game state. Changing properties and giving commands are possible only through special methods of game objects.
+
+The Game object is created from scratch and filled with data at each tick. In order to memorize information between game ticks, you can use the Memory object. See the next article for more about it.
+
+

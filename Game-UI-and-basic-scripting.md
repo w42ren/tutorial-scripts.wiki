@@ -101,7 +101,8 @@ Send your creep to harvest energy by typing code in the "Script" tab.
     }
 
 A bubbling yellow spot inside the creep means that it has started collecting energy from the source.
-      
+
+![scripted creep harvesting energy ](https://github.com/w42ren/tutorial-scripts/blob/6ff0651feb5234f73f75e85df009c380b88df249/section1/images/creep_harvesting_energy_mag_script.PNG)
 
 To make the creep transfer energy back to the spawn, you need to use the method Creep.transfer. However, remember that it should be done when the creep is next to the spawn, so the creep needs to walk back.
 

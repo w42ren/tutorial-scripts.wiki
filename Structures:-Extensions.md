@@ -49,7 +49,7 @@ Create the module role.builder with a behavior logic for a new creep.
             }
 	    }
 	}
-};
+    };
 
-module.exports = roleBuilder;
+    module.exports = roleBuilder;
 

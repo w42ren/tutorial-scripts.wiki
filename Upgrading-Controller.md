@@ -36,6 +36,16 @@ You can check your creeps' memory in either the creep information panel on the l
                     creep.moveTo(sources[0]);
                 }
             }
+                else {
+                if(creep.upgradeController(creep.room.controller) == ERR_NOT_IN_RANGE) {
+                    creep.moveTo(creep.room.controller);
+                }
+            }
+        }
+    };
+
+    module.exports = roleUpgrader;
+
 
 In our main module, all creeps run the same role. We need to divide their behavior depending on the previously defined property Creep.memory.role by connecting the new module.
 
@@ -43,6 +53,8 @@ Apply the logic from the module role.upgrader to the creep with the role upgrade
 
    var roleHarvester = require('role.harvester');
    var roleUpgrader = require('role.upgrader');
+
+### main
 
     module.exports.loop = function () {
  
@@ -56,16 +68,7 @@ Apply the logic from the module role.upgrader to the creep with the role upgrade
             }
         }
     }
-            else {
-                if(creep.upgradeController(creep.room.controller) == ERR_NOT_IN_RANGE) {
-                    creep.moveTo(creep.room.controller);
-                }
-            }
-        }
-    };
-
-    module.exports = roleUpgrader;
-
+           
 you have upgraded your Controller level!
 
 Important: If you don’t upgrade your Controller within 20,000 game ticks, it loses one level. On reaching level 0, you will lose control over the room, and another player will be able to capture it freely. Make sure that at least one of your creeps regularly performs the function upgradeController.

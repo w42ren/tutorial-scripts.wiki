@@ -33,9 +33,9 @@ Let’s say we want to have at least two harvesters at any time. The easiest way
 Add the logic for StructureSpawn.createCreep in your main module.
 
     var roleHarvester = require('role.harvester');
-var roleUpgrader = require('role.upgrader');
+    var roleUpgrader = require('role.upgrader');
 
-module.exports.loop = function () {
+    module.exports.loop = function () {
 
     var harvesters = _.filter(Game.creeps, (creep) => creep.memory.role == 'harvester');
     console.log('Harvesters: ' + harvesters.length);
@@ -54,4 +54,4 @@ module.exports.loop = function () {
             roleUpgrader.run(creep);
         }
     }
-}
+    }

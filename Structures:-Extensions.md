@@ -53,3 +53,22 @@ Create the module role.builder with a behavior logic for a new creep.
 
     module.exports = roleBuilder;
 
+Let’s create a call of the new role in the main module and wait for the result.
+
+By using the module role.builder in the new creep, build all 5 extensions.
+
+    var roleHarvester = require('role.harvester');
+    var roleBuilder = require('role.builder');
+
+    module.exports.loop = function () {
+
+    for(var name in Game.creeps) {
+        var creep = Game.creeps[name];
+        if(creep.memory.role == 'harvester') {
+            roleHarvester.run(creep);
+        }
+        if(creep.memory.role == 'builder') {
+            roleBuilder.run(creep);
+        }
+    }
+    }

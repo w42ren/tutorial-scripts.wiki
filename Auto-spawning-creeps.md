@@ -27,3 +27,31 @@ Add the output of the number of creeps with the role harvester into the console.
         }
     }
     }
+
+Let’s say we want to have at least two harvesters at any time. The easiest way to achieve this is to run StructureSpawn.createCreep each time we discover it’s less than this number. You may not define its name (if will be given automatically in this case), but don’t forget to define the needed role.
+
+Add the logic for StructureSpawn.createCreep in your main module.
+
+    var roleHarvester = require('role.harvester');
+var roleUpgrader = require('role.upgrader');
+
+module.exports.loop = function () {
+
+    var harvesters = _.filter(Game.creeps, (creep) => creep.memory.role == 'harvester');
+    console.log('Harvesters: ' + harvesters.length);
+
+    if(harvesters.length < 2) {
+        var newName = Game.spawns.Spawn1.createCreep([WORK,CARRY,MOVE], undefined, {role: 'harvester'});
+        console.log('Spawning new harvester: ' + newName);
+    }
+
+    for(var name in Game.creeps) {
+        var creep = Game.creeps[name];
+        if(creep.memory.role == 'harvester') {
+            roleHarvester.run(creep);
+        }
+        if(creep.memory.role == 'upgrader') {
+            roleUpgrader.run(creep);
+        }
+    }
+}

@@ -56,6 +56,16 @@ Apply the logic from the module role.upgrader to the creep with the role upgrade
             }
         }
     }
+            else {
+                if(creep.upgradeController(creep.room.controller) == ERR_NOT_IN_RANGE) {
+                    creep.moveTo(creep.room.controller);
+                }
+            }
+        }
+    };
 
+    module.exports = roleUpgrader;
 
+you have upgraded your Controller level!
 
+Important: If you don’t upgrade your Controller within 20,000 game ticks, it loses one level. On reaching level 0, you will lose control over the room, and another player will be able to capture it freely. Make sure that at least one of your creeps regularly performs the function upgradeController.

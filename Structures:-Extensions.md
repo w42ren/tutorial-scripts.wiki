@@ -104,3 +104,27 @@ Refine the logic in the module role.harvester.
     };
 
     module.exports = roleHarvester;
+
+To know the total amount of energy in the room, you can use the property Room.energyAvailable. Let’s add the output of this property into the console in order to track it during the filling of extensions.
+
+Fill all the 5 extensions and the spawn with energy.
+
+    var roleHarvester = require('role.harvester');
+    var roleBuilder = require('role.builder');
+
+    module.exports.loop = function () {
+
+    for(var name in Game.rooms) {
+        console.log('Room "'+name+'" has '+Game.rooms[name].energyAvailable+' energy');
+    }
+
+    for(var name in Game.creeps) {
+        var creep = Game.creeps[name];
+        if(creep.memory.role == 'harvester') {
+            roleHarvester.run(creep);  
+        }
+        if(creep.memory.role == 'builder') {
+            roleBuilder.run(creep);
+        }
+    }
+    }

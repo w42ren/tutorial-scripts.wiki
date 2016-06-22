@@ -10,7 +10,12 @@ Screeps is a game for programmers. If you don't know how to code in JavaScript, 
 
 ## Creeps
 
+## Understanding game loop, time and ticks.
+
 ## Global Control
+
+
+
 
 
 

@@ -16,3 +16,46 @@ Write a property role='harvester' into the memory of the harvester creep and rol
 
     Game.creeps.Harvester1.memory.role = 'harvester';
     Game.creeps.Upgrader1.memory.role = 'upgrader';
+
+You can check your creeps' memory in either the creep information panel on the left or on the "Memory" tab.
+
+Now let's define the behavior of the new creep. Both creeps should harvest energy, but the creep with the role harvester should bring it to the spawn, while the creep with the role upgrader should go to the Controller and apply the function upgradeController to it (you can get the Controller object with the help of the Creep.room.controller property).
+
+In order to do this, we’ll create a new module called role.upgrader.
+
+Create a new module role.upgrader with the behavior logic of your new creep.
+
+You can check your creeps' memory in either the creep information panel on the left or on the "Memory" tab.
+
+    var roleUpgrader = {
+        /** @param {Creep} creep **/
+        run: function(creep) {
+	        if(creep.carry.energy == 0) {
+                var sources = creep.room.find(FIND_SOURCES);
+                if(creep.harvest(sources[0]) == ERR_NOT_IN_RANGE) {
+                    creep.moveTo(sources[0]);
+                }
+            }
+
+In our main module, all creeps run the same role. We need to divide their behavior depending on the previously defined property Creep.memory.role by connecting the new module.
+
+Apply the logic from the module role.upgrader to the creep with the role upgrader and check how it performed.
+
+   var roleHarvester = require('role.harvester');
+   var roleUpgrader = require('role.upgrader');
+
+    module.exports.loop = function () {
+ 
+        for(var name in Game.creeps) {
+            var creep = Game.creeps[name];
+            if(creep.memory.role == 'harvester') {
+                roleHarvester.run(creep);
+            }
+            if(creep.memory.role == 'upgrader') {
+                roleUpgrader.run(creep);
+            }
+        }
+    }
+
+
+

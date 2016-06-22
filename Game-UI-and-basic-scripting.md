@@ -125,3 +125,10 @@ Extend the creep program so that it can transfer harvested energy to the spawn a
             }
         }
     }
+
+
+The second creep is ready, but it won't move until we include it into the program.
+
+To set the behavior of both creeps we could just duplicate the entire script for the second one, but it's much better to use the for loop against all the screeps in Game.creeps.
+
+Expand your program to both the creeps.

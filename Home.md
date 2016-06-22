@@ -6,7 +6,11 @@ Screeps is a game for programmers. If you don't know how to code in JavaScript, 
 
 ## Game UI and basic scripting
 
+## Game World
 
+## Creeps
+
+## Global Control
 
 
 

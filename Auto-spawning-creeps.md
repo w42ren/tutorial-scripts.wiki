@@ -103,3 +103,47 @@ Now the memory of the deceased is relegated to oblivion which saves us resources
 
 Apart from creating new creeps after the death of old ones, there is another way to maintain the needed number of creeps: the method StructureSpawn.renewCreep. Creep aging is disabled in the Tutorial, so we recommend that you familiarize yourself with it on your own.
 
+### StructureSpawn.renewCreep
+
+Increase the remaining time to live of the target creep. The target should be at adjacent square. The spawn should not be busy with the spawning process. Each execution increases the creep's timer by amount of ticks according to this formula: floor(600/body_size). Energy required for each execution is determined using this formula: ceil(creep_cost/2.5/body_size). Renewing a creep removes all of its boosts.
+
+To make this more efficient there is another method StructureSpawn.canCreateCreep. 
+this method has LOW cpu cost therefore it is better to check if the creep can be spawned before attempting a spawn and failing which is a CONST cpu cost (0.2).
+
+    var roleHarvester = require('role.harvester');
+    var roleUpgrader = require('role.upgrader');
+
+    module.exports.loop = function () {
+
+    for(var name in Memory.creeps) {
+        if(!Game.creeps[name]) {
+            delete Memory.creeps[name];
+        }
+    }
+
+    var harvesters = _.filter(Game.creeps, (creep) => creep.memory.role == 'harvester');
+    console.log('Harvesters: ' + harvesters.length);
+    var upgraders = _.filter(Game.creeps, (creep) => creep.memory.role == 'upgrader');
+    console.log('Upgraders: ' + upgraders.length);
+    if (Game.spawns.Spawn1.canCreateCreep([WORK,CARRY,MOVE],undefined)== OK){
+        console.log('Can create creep')
+            if(harvesters.length < 5) {
+        var newName = Game.spawns.Spawn1.createCreep([WORK,CARRY,MOVE], undefined, {role: 'harvester'});
+        console.log('Spawning new harvester: ' + newName);
+    }
+    if(upgraders.length < 30) {
+        var newName = Game.spawns.Spawn1.createCreep([WORK,CARRY,MOVE], undefined, {role: 'upgrader'});
+        console.log('Spawning new upgrader: ' + newName);
+    }
+    }
+    for(var name in Game.creeps) {
+        var creep = Game.creeps[name];
+        if(creep.memory.role == 'harvester') {
+            roleHarvester.run(creep);
+        }
+        if(creep.memory.role == 'upgrader') {
+            roleUpgrader.run(creep);
+        }
+    }
+    }
+

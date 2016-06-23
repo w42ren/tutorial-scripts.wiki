@@ -49,8 +49,10 @@ Examples
 
 `creep.moveTo(pos, {reusePath: 50});`
 
+`creep.moveTo(targets,{reusePath: 10});`
+
     // Execute moves by cached paths at first 
-    for(var name in Game.creeps) {
+    for(var name in Game.creeps) {                                  //var name is a statement executed before the loop
        Game.creeps[name].moveTo(target, {noPathFinding: true});
     }
 
@@ -60,3 +62,8 @@ Examples
             Game.creeps[name].moveTo(target);
         }
     }   
+
+the for/in loops through the properties of an object
+
+in this case the object is Game.creeps the name is Creep’s name. You can choose the name while creating a new creep, and it cannot be changed later. This name is a hash key to access the creep via the Game.creeps object.
+

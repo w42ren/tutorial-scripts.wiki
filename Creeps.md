@@ -21,8 +21,8 @@ The effectiveness of an ability depends on the amount of parts of a correspondin
 |ATTACK	|80	|Attacks another creep/structure with 30 hits per tick in a short-ranged attack.|
 |RANGED_ATTACK|	150|	Attacks another single creep/structure with 10 hits per tick in a long-range attack up to 3 squares long.Attacks all hostile creeps/structures within 3 squares range with 1-4-10 hits (depending on the range).|
 |HEAL	|250	|Heals self or another creep restoring 12 hits per tick in short range or 4 hits per tick at a distance.|
-|CLAIM	|600|	Claims a neutral room controller. Reserves a neutral room controller for 1 tick per body part.Attacks a hostile room controller downgrade or reservation timer with 1 tick per 5 body parts.A creep with this body part will have a reduced life time of 500 ticks and cannot be renewed.
-|TOUGH	10	No effect, just additional hit points to the creep's body.
+|CLAIM	|600|	Claims a neutral room controller. Reserves a neutral room controller for 1 tick per body part.Attacks a hostile room controller downgrade or reservation timer with 1 tick per 5 body parts.A creep with this body part will have a reduced life time of 500 ticks and cannot be renewed.|
+|TOUGH	|10	|No effect, just additional hit points to the creep's body.|
 ### Movement
 
 Each body part has its own physical weight: the more parts a creep bears, the more difficult it is for it to move. Each body part (except MOVE) generates fatigue points when the creep moves: 1 point per body part on roads, 2 on plain land, 5 on swamp. Each MOVE body part decreases fatigue points by 2 per tick. The creep cannot move when its fatigue is greater than zero.

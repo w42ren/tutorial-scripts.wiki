@@ -39,3 +39,24 @@ If this option is set to true, moveTo method will return ERR_NOT_FOUND if there 
 
 Any options supported by Room.findPath method.
 
+Examples
+
+`creep.moveTo(10, 20);`
+
+`creep.moveTo(Game.flags.Flag1);`
+
+`creep.moveTo(new RoomPosition(25, 20, 'W10N5'));`
+
+`creep.moveTo(pos, {reusePath: 50});`
+
+    // Execute moves by cached paths at first 
+    for(var name in Game.creeps) {
+       Game.creeps[name].moveTo(target, {noPathFinding: true});
+    }
+
+    // Perform pathfinding only if we have enough CPU
+    if(Game.cpu.tickLimit - Game.cpu.getUsed() > 20) {
+        for(var name in Game.creeps) {
+            Game.creeps[name].moveTo(target);
+        }
+    }   

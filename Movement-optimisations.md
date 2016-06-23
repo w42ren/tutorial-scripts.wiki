@@ -3,10 +3,9 @@ The creep.moveTo method used in the tutorial example is a HIGH CPU cost
 
 Find the optimal path to the target within the same room and move to it. A shorthand to consequent calls of pos.findPathTo() and move() methods. If the target is in another room, then the corresponding exit will be used as a target. Requires the MOVE body part.
 
-'moveTo(x, y, [opts])'
+`moveTo(x, y, [opts])`
 
-'moveTo(target, [opts])'
-
+`moveTo(target, [opts])`
 
 the method has the following arguments:
 
